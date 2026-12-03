@@ -1,0 +1,18 @@
+[submodule "usermanagementservice"]
+	path = usermanagementservice
+	url = https://github.com/zahitesh/usermanagementservice.git
+[submodule "productcatalougeservice"]
+	path = productcatalougeservice
+	url = https://github.com/zahitesh/productcatalougeservice.git
+[submodule "cartservice"]
+	path = cartservice
+	url = https://github.com/zahitesh/cartservice.git
+[submodule "paymentservice"]
+	path = paymentservice
+	url = https://github.com/zahitesh/paymentservice.git
+[submodule "ordermanagementservice"]
+	path = ordermanagementservice
+	url = https://github.com/zahitesh/ordermanagementservice.git
+[submodule "notificationservice"]
+	path = notificationservice
+	url = https://github.com/zahitesh/notificationservice.git
