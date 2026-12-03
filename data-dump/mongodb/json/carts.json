@@ -1,0 +1,286 @@
+[
+  {
+    "_id": {
+      "$oid": "6b0f0a66d80df9940e420052"
+    },
+    "userId": "755d4e10-4d18-4fb5-91e8-124d40630d82",
+    "currency": "USD",
+    "items": [
+      {
+        "productId": 4,
+        "sku": "CMP-PRO14-01",
+        "productName": "ApexBook Pro 14 Developer Laptop",
+        "productSlug": "apexbook-pro-14-developer-laptop",
+        "brand": "NovaTech",
+        "imageUrl": "/assets/images/product.svg?title=ApexBook+Pro+14+Developer+Laptop&category=computers-laptops&view=Studio+Front+View&variant=0",
+        "unitPrice": {
+          "$numberDecimal": "1899.00"
+        },
+        "originalUnitPrice": {
+          "$numberDecimal": "2099.00"
+        },
+        "currency": "USD",
+        "quantity": 1,
+        "availableStock": 14,
+        "addedAt": {
+          "$date": "2026-12-01T17:56:54.716Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T17:56:54.716Z"
+        }
+      },
+      {
+        "productId": 39,
+        "sku": "PHN-S23-305",
+        "productName": "FlexCord 240W Braided USB-C Cable (2-Pack)",
+        "productSlug": "flexcord-240w-braided-usb-c-cable-2-pack",
+        "brand": "AnkerPro",
+        "imageUrl": "/assets/images/product.svg?title=FlexCord%20240W%20Braided%20USB-C%20Cable%20%282-Pack%29&category=smartphones-accessories&view=Studio%20Front%20View&variant=0",
+        "unitPrice": {
+          "$numberDecimal": "24.99"
+        },
+        "originalUnitPrice": {
+          "$numberDecimal": "29.99"
+        },
+        "currency": "USD",
+        "quantity": 2,
+        "availableStock": 140,
+        "addedAt": {
+          "$date": "2026-12-01T17:56:54.773Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T17:56:54.773Z"
+        }
+      },
+      {
+        "productId": 15,
+        "sku": "BK-SYSARCH-01",
+        "productName": "Designing Scalable Distributed Systems",
+        "productSlug": "designing-scalable-distributed-systems",
+        "brand": "TechPress",
+        "imageUrl": "/assets/images/product.svg?title=Designing+Scalable+Distributed+Systems&category=books-stationery&view=Studio+Front+View&variant=0",
+        "unitPrice": {
+          "$numberDecimal": "54.99"
+        },
+        "originalUnitPrice": {
+          "$numberDecimal": "64.99"
+        },
+        "currency": "USD",
+        "quantity": 1,
+        "availableStock": 52,
+        "addedAt": {
+          "$date": "2026-12-01T17:56:54.804Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T17:56:54.804Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-12-01T17:56:54.716Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T17:56:54.804Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  },
+  {
+    "_id": {
+      "$oid": "6b0f0a66d80df9940e420053"
+    },
+    "userId": "c938c9eb-6f7e-4bfa-8663-77a7a312e0b3",
+    "currency": "USD",
+    "items": [
+      {
+        "productId": 10,
+        "sku": "HOM-ESP01-01",
+        "productName": "BaristaCraft PID Espresso Machine",
+        "productSlug": "baristacraft-pid-espresso-machine",
+        "brand": "BrewMaster",
+        "imageUrl": "/assets/images/product.svg?title=BaristaCraft+PID+Espresso+Machine&category=home-kitchen&view=Studio+Front+View&variant=0",
+        "unitPrice": {
+          "$numberDecimal": "649.00"
+        },
+        "originalUnitPrice": {
+          "$numberDecimal": "749.00"
+        },
+        "currency": "USD",
+        "quantity": 1,
+        "availableStock": 11,
+        "addedAt": {
+          "$date": "2026-12-01T17:56:54.830Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T17:56:54.830Z"
+        }
+      },
+      {
+        "productId": 44,
+        "sku": "HOM-S28-402",
+        "productName": "PourKettle Gooseneck Temperature Kettle",
+        "productSlug": "pourkettle-gooseneck-temperature-kettle",
+        "brand": "BrewMaster",
+        "imageUrl": "/assets/images/product.svg?title=PourKettle%20Gooseneck%20Temperature%20Kettle&category=home-kitchen&view=Studio%20Front%20View&variant=0",
+        "unitPrice": {
+          "$numberDecimal": "119.00"
+        },
+        "originalUnitPrice": {
+          "$numberDecimal": "139.00"
+        },
+        "currency": "USD",
+        "quantity": 1,
+        "availableStock": 34,
+        "addedAt": {
+          "$date": "2026-12-01T17:56:54.855Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T17:56:54.855Z"
+        }
+      },
+      {
+        "productId": 60,
+        "sku": "BK-S44-602",
+        "productName": "System Design Interview Blueprint Vol. 2",
+        "productSlug": "system-design-interview-blueprint-vol-2",
+        "brand": "TechPress",
+        "imageUrl": "/assets/images/product.svg?title=System%20Design%20Interview%20Blueprint%20Vol.%202&category=books-stationery&view=Studio%20Front%20View&variant=0",
+        "unitPrice": {
+          "$numberDecimal": "44.00"
+        },
+        "originalUnitPrice": {
+          "$numberDecimal": "49.99"
+        },
+        "currency": "USD",
+        "quantity": 2,
+        "availableStock": 61,
+        "addedAt": {
+          "$date": "2026-12-01T17:56:54.880Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T17:56:54.880Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-12-01T17:56:54.830Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T17:56:54.880Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  },
+  {
+    "_id": {
+      "$oid": "6b0f15909dd08b957a823795"
+    },
+    "userId": "a7494d22-9dda-4db4-bb67-e57aba92748b",
+    "currency": "USD",
+    "items": [
+      {
+        "productId": 39,
+        "sku": "PHN-S23-305",
+        "productName": "FlexCord 240W Braided USB-C Cable (2-Pack)",
+        "productSlug": "flexcord-240w-braided-usb-c-cable-2-pack",
+        "brand": "AnkerPro",
+        "imageUrl": "/assets/images/product.svg?title=FlexCord%20240W%20Braided%20USB-C%20Cable%20%282-Pack%29&category=smartphones-accessories&view=Studio%20Front%20View&variant=0",
+        "unitPrice": {
+          "$numberDecimal": "24.99"
+        },
+        "originalUnitPrice": {
+          "$numberDecimal": "29.99"
+        },
+        "currency": "USD",
+        "quantity": 2,
+        "availableStock": 140,
+        "addedAt": {
+          "$date": "2026-12-01T18:44:32.065Z"
+        },
+        "updatedAt": {
+          "$date": "2026-12-01T18:44:32.065Z"
+        }
+      }
+    ],
+    "createdAt": {
+      "$date": "2026-12-01T18:44:32.065Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T18:44:32.065Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  },
+  {
+    "_id": {
+      "$oid": "6b0f159c9dd08b957a823796"
+    },
+    "userId": "b5320d2a-f362-4364-a28c-cf5a0d9686a4",
+    "currency": "USD",
+    "items": [],
+    "createdAt": {
+      "$date": "2026-12-01T18:44:44.617Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T18:44:44.860Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  },
+  {
+    "_id": {
+      "$oid": "6b0f162e9dd08b957a823797"
+    },
+    "userId": "419fd451-df37-4ebc-ad1a-92ad67d91301",
+    "currency": "USD",
+    "items": [],
+    "createdAt": {
+      "$date": "2026-12-01T18:47:10.245Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T18:47:10.439Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  },
+  {
+    "_id": {
+      "$oid": "6b1002487a442241e9ccf0f8"
+    },
+    "userId": "6429f8cc-af42-4457-b85d-9649f033d20d",
+    "currency": "USD",
+    "items": [],
+    "createdAt": {
+      "$date": "2026-12-02T11:34:32.264Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T11:34:32.590Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  },
+  {
+    "_id": {
+      "$oid": "6b10025f7a442241e9ccf0f9"
+    },
+    "userId": "c9437edb-c989-422e-9a50-f7dcd0da59ca",
+    "currency": "USD",
+    "items": [],
+    "createdAt": {
+      "$date": "2026-12-02T11:34:55.219Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T11:34:55.263Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  },
+  {
+    "_id": {
+      "$oid": "6b10054911d84cd6122b23e1"
+    },
+    "userId": "48dd3d38-a664-4802-a749-0b180a1d48ed",
+    "currency": "USD",
+    "items": [],
+    "createdAt": {
+      "$date": "2026-12-02T11:47:21.503Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T11:47:22.341Z"
+    },
+    "_class": "com.hitesh.cartservice.model.Cart"
+  }
+]

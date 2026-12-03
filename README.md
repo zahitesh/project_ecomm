@@ -17,6 +17,10 @@ A modular, event-driven e-commerce backend built with **Java 21**, **Spring Boot
   - [4. Start All Microservices](#4-start-all-microservices)
   - [5. Verify Services & Kafka UI](#5-verify-services--kafka-ui)
 - [End-to-End Smoke Test (cURL)](#end-to-end-smoke-test-curl)
+- [Restoring the Pre-Seeded Data Dump (`data-dump/`)](#restoring-the-pre-seeded-data-dump-data-dump)
+  - [1. Restore MySQL Databases](#1-restore-mysql-databases)
+  - [2. Restore MongoDB (`cartservice`)](#2-restore-mongodb-cartservice)
+  - [3. Recreate & Inspect / Replay Kafka Topics](#3-recreate--inspect--replay-kafka-topics)
 - [Shared Security & Configuration](#shared-security--configuration)
 - [Useful Submodule Commands](#useful-submodule-commands)
 - [Stopping the Platform](#stopping-the-platform)
@@ -289,6 +293,79 @@ curl -sS -X PATCH "http://localhost:8085/api/v1/orders/${ORDER_NUMBER}/tracking"
 # Check User Notifications (:8086) — welcome, payment confirmation, and order status alerts
 curl -sS "http://localhost:8086/api/v1/notifications/user/${USER_ID}" \
   -H "Authorization: Bearer ${TOKEN}"
+```
+
+---
+
+## Restoring the Pre-Seeded Data Dump (`data-dump/`)
+
+The repository includes a complete snapshot of sample **MySQL**, **MongoDB**, and **Kafka** state under [`data-dump/`](./data-dump/README.md) (seeded catalog products, users, carts, orders, payments, receipts, notifications, and domain event logs).
+
+Run the steps below **after `docker compose up -d`** (when the `mysql`, `mongodb`, and `kafka` containers are healthy) and **before** starting the Spring Boot microservices cleanly, or whenever you want to reset local state to this snapshot.
+
+### 1. Restore MySQL Databases
+
+Restores `app_db`, `user_management`, `productcatalog`, `order_management`, `payment_service`, and `notification_service`:
+
+```bash
+# Restore all 6 MySQL schemas at once
+docker exec -i mysql mysql -uroot -prootpassword < data-dump/mysql/all_databases.sql
+```
+
+Or restore a single service schema individually:
+
+```bash
+docker exec -i mysql mysql -uroot -prootpassword -e "CREATE DATABASE IF NOT EXISTS productcatalog;"
+docker exec -i mysql mysql -uroot -prootpassword productcatalog < data-dump/mysql/productcatalog.sql
+```
+
+Verify restored tables:
+
+```bash
+docker exec mysql mysql -uroot -prootpassword -e "SELECT table_schema, table_name, table_rows FROM information_schema.tables WHERE table_schema IN ('user_management','productcatalog','order_management','payment_service','notification_service') ORDER BY table_schema, table_name;"
+```
+
+### 2. Restore MongoDB (`cartservice`)
+
+Restore the compressed `mongodump` archive (`carts` collection with sample carts, plus `orders`):
+
+```bash
+docker cp data-dump/mongodb/cartservice.archive.gz mongodb:/tmp/cartservice.archive.gz
+docker exec mongodb mongorestore \
+  -u admin -p secretpassword \
+  --authenticationDatabase admin \
+  --gzip --archive=/tmp/cartservice.archive.gz --drop
+docker exec mongodb rm -f /tmp/cartservice.archive.gz
+```
+
+*(Alternatively, inspect human-readable Extended JSON documents in [`data-dump/mongodb/json/carts.json`](./data-dump/mongodb/json/carts.json).)*
+
+### 3. Recreate & Inspect / Replay Kafka Topics
+
+Create the 6 domain topics matching [`data-dump/kafka/topics_describe.txt`](./data-dump/kafka/topics_describe.txt) (3 partitions each, replication factor 1):
+
+```bash
+for topic in cart.events order.payment.requested order.status.updated order.user.verification.requested payment.events user.events; do
+  docker exec kafka /opt/kafka/bin/kafka-topics.sh \
+    --bootstrap-server localhost:9092 \
+    --create --if-not-exists \
+    --topic "$topic" \
+    --partitions 3 --replication-factor 1
+done
+```
+
+> **Optional Kafka Replay:** The MySQL dump already includes `processed_kafka_events` and `notifications.source_event_id`, so Kafka consumers deduplicate already-processed events. If you also want the Kafka topics in Kafka UI (`http://localhost:8080`) populated with the historical event stream from [`data-dump/kafka/topics/`](./data-dump/kafka/topics/), replay `key:json` pairs:
+
+```bash
+for log in data-dump/kafka/topics/*.log; do
+  topic=$(basename "$log" .log)
+  echo "Replaying $topic..."
+  awk -F'\t' '{print $4 "\t" $5}' "$log" | docker exec -i kafka /opt/kafka/bin/kafka-console-producer.sh \
+    --bootstrap-server localhost:9092 \
+    --topic "$topic" \
+    --property parse.key=true \
+    --property key.separator=$'\t'
+done
 ```
 
 ---
