@@ -1,4 +1,4 @@
-# Scaler E-Commerce Microservices Platform (`scaler_ecomm`)
+# E-Commerce Microservices Platform (`project_ecomm`)
 
 A modular, event-driven e-commerce backend built with **Java 21**, **Spring Boot 4.2.0**, **MySQL 8.4**, **MongoDB**, and **Apache Kafka**. Each microservice lives in its own dedicated Git repository and is wired into this superproject via **Git submodules** alongside a shared `docker-compose.yml` for local infrastructure.
 
@@ -95,8 +95,8 @@ A modular, event-driven e-commerce backend built with **Java 21**, **Spring Boot
 Clone the superproject together with all 6 microservice submodules:
 
 ```bash
-git clone --recurse-submodules https://github.com/zahitesh/scaler_ecomm.git
-cd scaler_ecomm
+git clone --recurse-submodules https://github.com/zahitesh/project_ecomm.git
+cd project_ecomm
 ```
 
 If you already cloned without `--recurse-submodules`:
@@ -117,7 +117,7 @@ git submodule update --init --recursive
 
 ### 2. Start Infrastructure (MySQL, MongoDB, Kafka, Kafka UI)
 
-From the root directory (`scaler_ecomm`):
+From the root directory (`project_ecomm`):
 
 ```bash
 docker compose up -d
